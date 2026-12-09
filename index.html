@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#174d38">
+  <meta name="description" content="StudentSave helps university students save smart and manage money wisely.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>StudentSave</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="StudentSave home">
+        <span class="brand-mark">S</span>
+        <span><strong>StudentSave</strong><small data-i18n="tagline">Save Smart. Spend Wisely.</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="languageBtn" aria-label="Change language">BM / EN</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow" data-i18n="welcome">WELCOME BACK</p><h1 data-i18n="overview">Your money overview</h1></div>
+          <span class="date-pill" id="todayLabel"></span>
+        </div>
+        <div class="balance-card">
+          <div class="balance-head"><span data-i18n="totalBalance">TOTAL BALANCE</span><span class="live-dot"></span></div>
+          <div class="balance-amount" id="totalBalance">RM0.00</div>
+          <div class="balance-foot"><span data-i18n="availableMoney">Available money</span><span id="monthLabel"></span></div>
+          <div class="balance-actions">
+            <button class="light-btn" data-open-modal="transaction" data-type="income">＋ <span data-i18n="addIncome">Add income</span></button>
+            <button class="outline-light-btn" data-open-modal="transaction" data-type="expense">− <span data-i18n="addExpense">Add expense</span></button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon mint">↗</div><span data-i18n="incomeThisMonth">Income this month</span><strong id="monthIncome">RM0.00</strong></article>
+          <article class="stat-card"><div class="stat-icon peach">↘</div><span data-i18n="expensesThisMonth">Expenses this month</span><strong id="monthExpense">RM0.00</strong></article>
+          <article class="stat-card"><div class="stat-icon lavender">◎</div><span data-i18n="totalSavings">Total savings</span><strong id="totalSavings">RM0.00</strong></article>
+          <article class="stat-card"><div class="stat-icon yellow">▤</div><span data-i18n="budgetRemaining">Budget remaining</span><strong id="budgetRemaining">RM0.00</strong></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="yourPlan">YOUR PLAN</p><h2 data-i18n="savingsGoals">Savings goals</h2></div><button class="text-btn" data-go="savings" data-i18n="viewAll">View all →</button></div>
+        <div id="homeGoals" class="goal-list"></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="latestActivity">LATEST ACTIVITY</p><h2 data-i18n="recentTransactions">Recent transactions</h2></div><button class="text-btn" data-go="activity" data-i18n="seeAll">See all →</button></div>
+        <div id="recentTransactions" class="transaction-list"></div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-title"><p class="eyebrow" data-i18n="moneyMovement">MONEY MOVEMENT</p><h1 data-i18n="transactions">Transactions</h1><p data-i18n="transactionsDesc">Keep track of every ringgit.</p></div>
+        <div class="filter-row">
+          <input id="searchTransactions" type="search" placeholder="Search transactions..." data-i18n-placeholder="searchTransactions">
+          <select id="filterType" aria-label="Filter type"><option value="all" data-i18n="all">All</option><option value="income" data-i18n="income">Income</option><option value="expense" data-i18n="expense">Expense</option></select>
+        </div>
+        <div class="quick-add">
+          <button class="primary-btn" data-open-modal="transaction" data-type="income">＋ <span data-i18n="addIncome">Add income</span></button>
+          <button class="secondary-btn" data-open-modal="transaction" data-type="expense">＋ <span data-i18n="addExpense">Add expense</span></button>
+        </div>
+        <div id="allTransactions" class="transaction-list card-panel"></div>
+      </section>
+
+      <section class="page" id="page-savings">
+        <div class="page-title"><p class="eyebrow" data-i18n="buildYourFuture">BUILD YOUR FUTURE</p><h1 data-i18n="savings">Savings</h1><p data-i18n="savingsDesc">Small steps today, bigger goals tomorrow.</p></div>
+        <div class="savings-summary"><span data-i18n="savedAcrossGoals">Saved across your goals</span><strong id="savingsPageTotal">RM0.00</strong><span id="goalCount">0 goals</span></div>
+        <div class="section-heading"><h2 data-i18n="yourGoals">Your goals</h2><button class="primary-btn compact" data-open-modal="goal">＋ <span data-i18n="newGoal">New goal</span></button></div>
+        <div id="allGoals" class="goal-list"></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong data-i18n="savingTip">Saving tip</strong><p data-i18n="savingTipText">Give every savings goal a name and a deadline. A clear target makes it easier to stay motivated.</p></div></div>
+      </section>
+
+      <section class="page" id="page-budget">
+        <div class="page-title"><p class="eyebrow" data-i18n="stayOnTrack">STAY ON TRACK</p><h1 data-i18n="budget">Budget</h1><p data-i18n="budgetDesc">Plan your spending before the month begins.</p></div>
+        <div class="budget-total-card"><span data-i18n="monthlyBudget">MONTHLY BUDGET</span><strong id="budgetTotalDisplay">RM0.00</strong><button class="light-btn" id="editBudgetBtn" data-i18n="editBudget">Edit budget</button></div>
+        <div class="section-heading"><h2 data-i18n="categoryBreakdown">Category breakdown</h2><span class="muted small" id="budgetMonth"></span></div>
+        <div id="budgetCategories" class="budget-list"></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong data-i18n="budgetTip">Budget reminder</strong><p data-i18n="budgetTipText">A budget is a plan, not a restriction. Adjust it when your student life changes.</p></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-title"><p class="eyebrow" data-i18n="yourSpace">YOUR SPACE</p><h1 data-i18n="profileReports">Profile & reports</h1><p data-i18n="profileDesc">Your financial habits, in one place.</p></div>
+        <div class="profile-card"><div class="avatar">S</div><div><strong data-i18n="studentProfile">Student profile</strong><p data-i18n="localProfile">Local profile · No account required</p></div><span class="secure-label">● <span data-i18n="onDevice">On this device</span></span></div>
+        <div class="report-grid">
+          <article><span data-i18n="allTimeIncome">All-time income</span><strong id="allIncome">RM0.00</strong></article>
+          <article><span data-i18n="allTimeExpenses">All-time expenses</span><strong id="allExpense">RM0.00</strong></article>
+          <article><span data-i18n="netPosition">Net position</span><strong id="netPosition">RM0.00</strong></article>
+          <article><span data-i18n="savingRate">Saving rate</span><strong id="savingRate">0%</strong></article>
+        </div>
+        <div class="section-heading"><h2 data-i18n="monthlySnapshot">Monthly snapshot</h2></div>
+        <div class="chart-card"><div id="monthlyChart" class="bar-chart"></div><div class="chart-legend"><span><i class="legend-income"></i><span data-i18n="income">Income</span></span><span><i class="legend-expense"></i><span data-i18n="expense">Expense</span></span></div></div>
+        <div class="settings-card">
+          <button id="exportBtn"><span>⇩</span><span data-i18n="exportCsv">Export transactions (CSV)</span><b>›</b></button>
+          <button id="resetBtn" class="danger-row"><span>↻</span><span data-i18n="resetData">Reset all data</span><b>›</b></button>
+        </div>
+        <p class="privacy-note" data-i18n="privacyNote">Your records are stored locally in this browser. Clearing browser data may remove them. Export a backup regularly.</p>
+        <p class="version">StudentSave 1.0.0 · Prototype</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small data-i18n="home">Home</small></button>
+      <button class="nav-item" data-go="activity"><span>⇄</span><small data-i18n="activity">Activity</small></button>
+      <button class="nav-add" data-open-modal="transaction" data-type="expense" aria-label="Add transaction">＋</button>
+      <button class="nav-item" data-go="savings"><span>◉</span><small data-i18n="savings">Savings</small></button>
+      <button class="nav-item" data-go="budget"><span>▤</span><small data-i18n="budget">Budget</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">STUDENTSave</p><h2 id="modalTitle">Add transaction</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="transactionForm">
+        <input type="hidden" id="transactionType" value="expense">
+        <label><span data-i18n="description">Description</span><input id="txDescription" required maxlength="60" placeholder="e.g. Monthly allowance"></label>
+        <div class="form-grid"><label><span data-i18n="amountRM">Amount (RM)</span><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label><span data-i18n="date">Date</span><input id="txDate" type="date" required></label></div>
+        <label><span data-i18n="category">Category</span><select id="txCategory" required></select></label>
+        <label><span data-i18n="noteOptional">Note (optional)</span><input id="txNote" maxlength="120" placeholder="Add a note"></label>
+        <button class="primary-btn full-btn" type="submit" data-i18n="saveTransaction">Save transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="goalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+      <div class="modal-head"><div><p class="eyebrow" data-i18n="yourFuture">YOUR FUTURE</p><h2 id="goalModalTitle">Create savings goal</h2></div><button class="close-btn" id="closeGoalModal" aria-label="Close">×</button></div>
+      <form id="goalForm">
+        <label><span data-i18n="goalName">Goal name</span><input id="goalNameInput" required maxlength="45" placeholder="e.g. Emergency fund"></label>
+        <div class="form-grid"><label><span data-i18n="targetRM">Target (RM)</span><input id="goalTarget" type="number" min="1" step="0.01" required placeholder="1000"></label><label><span data-i18n="deadline">Target date</span><input id="goalDate" type="date"></label></div>
+        <button class="primary-btn full-btn" type="submit" data-i18n="createGoal">Create goal</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="contributeBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contributeTitle">
+      <div class="modal-head"><div><p class="eyebrow" data-i18n="littleByLittle">LITTLE BY LITTLE</p><h2 id="contributeTitle">Add to savings</h2></div><button class="close-btn" id="closeContributeModal" aria-label="Close">×</button></div>
+      <form id="contributeForm"><input type="hidden" id="contributeGoalId"><label><span data-i18n="amountRM">Amount (RM)</span><input id="contributeAmount" type="number" min="0.01" step="0.01" required placeholder="50.00"></label><p class="form-hint" data-i18n="contributeHint">This records a transfer from your available balance into this savings goal.</p><button class="primary-btn full-btn" type="submit" data-i18n="addSavings">Add savings</button></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

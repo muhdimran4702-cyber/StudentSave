@@ -1,0 +1,18 @@
+{
+  "name": "StudentSave \u2013 Student Finance",
+  "short_name": "StudentSave",
+  "description": "Save smart. Spend wisely. A money companion for university students.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f7f1",
+  "theme_color": "#174d38",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
